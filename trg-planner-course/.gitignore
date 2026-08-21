@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# VitePress generated files
+web/docs/.vitepress/cache/
+web/docs/.vitepress/dist/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temporary outputs
+*.log
+logs/
+tmp/
+temp/
+artifacts/tmp/
+
+# Local environment and editor state
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+
+# ROS build products, in case this course is placed inside a ROS workspace.
+build/
+devel/
+install/
+log/

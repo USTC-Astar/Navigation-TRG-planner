@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TRG 图节点标志">
+  <rect width="64" height="64" rx="14" fill="#3158d4"/>
+  <path d="M15 42 29 20l20 23M15 42l34 1M29 20l7 23" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="42" r="5" fill="#4ecb91"/>
+  <circle cx="29" cy="20" r="5" fill="#fff"/>
+  <circle cx="36" cy="43" r="5" fill="#f0a75d"/>
+  <circle cx="49" cy="43" r="5" fill="#fff"/>
+</svg>
