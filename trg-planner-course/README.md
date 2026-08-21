@@ -27,6 +27,8 @@ trg-planner-course/
 │   └── trg_cost_demo.py              # Minimal risk-cost demo / 最小风险代价实验
 ├── ros/
 │   └── README.md                     # ROS/RViz reproduction notes / ROS/RViz 复现说明
+├── scripts/
+│   └── download_maps.sh              # Map download helper / 地图下载脚本
 └── web/
     ├── package.json                  # VitePress scripts and dependencies / 网页脚本与依赖
     ├── package-lock.json             # Locked npm dependency graph / npm 锁定文件
@@ -120,6 +122,43 @@ cd ..
 中文：如果你把课程目录单独移动到了其他位置，请先进入包含 `scripts/` 与 `src/` 的 ROS 工作区根目录，再执行构建和演示命令。更多说明见 `ros/README.md`。
 
 English: If the course folder is moved elsewhere, first enter the ROS workspace root that contains `scripts/` and `src/`, then run the build and demo commands. See `ros/README.md` for details.
+
+## Map Data / 地图数据
+
+中文：GitHub 仓库不直接提交 `.pcd` 地图文件。当前 TRG-Planner 示例地图包括 `sim_indoor_0.1.pcd` 和 `sim_mountain_0.1.pcd`；本机检查到它们大约为 53 MB 和 7.6 MB。地图属于可下载数据，不适合放进普通 Git 历史，尤其是后续更新会让仓库体积持续膨胀。
+
+English: This GitHub repository does not commit `.pcd` map files directly. The current TRG-Planner sample maps are `sim_indoor_0.1.pcd` and `sim_mountain_0.1.pcd`; locally they are about 53 MB and 7.6 MB. They are downloadable data assets and are not suitable for normal Git history, especially because future updates would keep increasing repository size.
+
+中文：只想查看课程网页时，不需要地图文件。需要跑 ROS/RViz 示例时，可以把地图下载到 TRG-Planner ROS 包的 `prebuilt_maps/` 目录：
+
+English: Map files are not needed for the course website. They are needed only for the ROS/RViz demo. Download them into the TRG-Planner ROS package's `prebuilt_maps/` directory:
+
+```bash
+cd /path/to/trg-planner-course
+./scripts/download_maps.sh /path/to/TRG-planner/prebuilt_maps
+```
+
+中文：在本文档使用的工作区布局中，等价命令是：
+
+English: With the workspace layout used by this document, the equivalent command is:
+
+```bash
+cd /home/zzs/trg_planner_ws/trg-planner-course
+./scripts/download_maps.sh ../src/TRG-planner/prebuilt_maps
+```
+
+中文：下载完成后，应能看到：
+
+English: After downloading, you should see:
+
+```text
+sim_indoor_0.1.pcd
+sim_mountain_0.1.pcd
+```
+
+中文：如果你确实想把地图随仓库一起发布，推荐使用 Git Large File Storage（Git LFS），而不是普通 Git 提交。只有在地图很小、许可证明确、并且希望 clone 后离线可运行时，才考虑直接提交 `.pcd`。
+
+English: If you really want to publish the maps together with the repository, use Git Large File Storage (Git LFS) instead of normal Git commits. Directly committing `.pcd` files only makes sense when the maps are small, the license is clear, and offline reproducibility after clone is required.
 
 ## Paper And Sources / 论文与来源
 

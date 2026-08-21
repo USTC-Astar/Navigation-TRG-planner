@@ -20,6 +20,14 @@ tmp/
 temp/
 artifacts/tmp/
 
+# Large robotics datasets. Keep download instructions/scripts in Git instead.
+data/
+prebuilt_maps/
+*.pcd
+*.bag
+*.db3
+*.mcap
+
 # Local environment and editor state
 .env
 .env.*
